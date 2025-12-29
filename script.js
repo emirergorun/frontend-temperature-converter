@@ -4,7 +4,7 @@ let temperatureType = document.getElementById("temperatureType");
 let result = document.getElementById("result");
 let convertButton = document.getElementById("convertButton");
 
-temperatureType.textContent = "Celsius";
+temperatureType.textContent = "Celsius to Fahrenheit";
 
 function convertToFahrenheit(celc){
 	return ((celc*9/5) + 32);
@@ -17,11 +17,11 @@ function convertToCelsius(fahr){
 
 temperatureTypeButton.onclick = function(){
 	switch(temperatureType.textContent){
-		case "Celsius":
-			temperatureType.textContent = "Fahrenheit";
+		case "Celsius to Fahrenheit":
+			temperatureType.textContent = "Fahrenheit to Celsius";
 			break;
-		case "Fahrenheit":
-			temperatureType.textContent = "Celsius";
+		case "Fahrenheit to Celsius":
+			temperatureType.textContent = "Celsius to Fahrenheit";
 			break;
 		default:
 			break;
@@ -29,9 +29,9 @@ temperatureTypeButton.onclick = function(){
 }
 
 function calculateConversion(temperatureType, temperatureValue){
-	if(temperatureType.textContent == "Fahrenheit"){
+	if(temperatureType.textContent == "Fahrenheit to Celsius"){
 		result.textContent = temperatureValue + "F in Celsius is: " + convertToCelsius(temperatureValue).toFixed(2) + " degrees.";
-	}else if(temperatureType.textContent == "Celsius"){
+	}else if(temperatureType.textContent == "Celsius to Fahrenheit"){
 		result.textContent = temperatureValue + "C in Fahrenheit is: " + convertToFahrenheit(temperatureValue).toFixed(2) + " degrees.";
 	}else{
 		result.textContent = "Temperature type is not valid.";
